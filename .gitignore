@@ -1,0 +1,14 @@
+bin/
+obj/
+node_modules/
+dist/
+.vite/
+.DS_Store
+*.user
+*.suo
+*.swp
+.env
+.env.local
+.idea/
+.vscode/
+
