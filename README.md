@@ -1,11 +1,8 @@
-# .NET + React Starter
+# Sprint Room
 
-This repository contains a simple full-stack starter application with:
+Sprint Room is a startup team internal microblog built with .NET and React.
 
-- an ASP.NET Core minimal API in `server/`
-- a React + TypeScript frontend powered by Vite in `client/`
-
-The frontend calls the backend through `/api` routes, and Vite proxies those requests to the local .NET server during development.
+It is designed for fast internal updates across product, engineering, growth, and ops. Instead of using a generic social feed, the app is tuned for startup workflows like blockers, shipping notes, wins, and leadership context.
 
 ## Stack
 
@@ -33,12 +30,19 @@ The frontend calls the backend through `/api` routes, and Vite proxies those req
 
 ## What The App Does
 
-The backend exposes two endpoints:
+The backend exposes:
 
-- `GET /api/health` returns a simple health payload
-- `GET /api/weather` returns sample forecast data
+- `GET /api/health` for a simple health check
+- `GET /api/feed` for the internal team feed
+- `GET /api/summary` for sidebar metrics
+- `POST /api/posts` to publish a new internal update
 
-The React app fetches `GET /api/weather` on load and renders the result in a small dashboard-style UI.
+The frontend includes:
+
+- a composer for posting team updates
+- feed filters for channel and priority
+- seeded sample posts for a startup environment
+- a summary rail showing critical updates, blockers, and top contributors
 
 ## Prerequisites
 
@@ -55,7 +59,7 @@ cd server
 dotnet run
 ```
 
-The API runs on `http://localhost:5080`.
+The API runs on `http://localhost:5080` and stores posts in memory for this starter version.
 
 ### 2. Start the React app
 
@@ -71,12 +75,12 @@ The frontend runs on `http://localhost:5173`.
 
 ## How The Frontend Reaches The API
 
-The Vite dev server is configured to proxy requests that begin with `/api` to `http://localhost:5080`.
+The Vite dev server proxies requests that begin with `/api` to `http://localhost:5080`.
 
 That means frontend code can use:
 
 ```ts
-fetch("/api/weather")
+fetch("/api/feed")
 ```
 
 instead of hardcoding a full local backend URL.
@@ -101,4 +105,5 @@ npm run build
 
 - The frontend build output is written to `client/dist/`
 - Node dependencies are installed in `client/node_modules/`
+- Posts are kept in memory on the API side, so restarting the .NET server resets the feed
 - The repo includes a `.gitignore` for common .NET and frontend generated files
